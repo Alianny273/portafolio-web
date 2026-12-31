@@ -1,0 +1,31 @@
+/* Carrusel limpio sin bloquear flechas */
+#blog-carousel .carousel-item {
+  max-height: 430px;
+  overflow: hidden;
+}
+
+#blog-carousel .carousel-item > img {
+  height: 430px;
+  object-fit: cover;
+  filter: brightness(0.58);
+}
+
+#blog-carousel .carousel-caption {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, rgba(16, 24, 40, 0.25) 0%, rgba(16, 24, 40, 0.72) 100%);
+  pointer-events: none;
+}
+
+#blog-carousel .carousel-caption a,
+#blog-carousel .carousel-caption button {
+  pointer-events: auto;
+}
+
+#blog-carousel .carousel-control-prev,
+#blog-carousel .carousel-control-next {
+  z-index: 5;
+}

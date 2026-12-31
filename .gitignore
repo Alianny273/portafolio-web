@@ -1,0 +1,4 @@
+/vendor/
+/.env
+/config/mail.local.php
+/storage/contact_messages.log
