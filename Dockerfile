@@ -4,10 +4,25 @@ RUN a2enmod rewrite headers
 
 COPY . /var/www/html/portafolio-web
 
-RUN printf '<?php\nheader("Location: /portafolio-web/index.php", true, 302);\nexit;\n' > /var/www/html/index.php \
-    && chown -R www-data:www-data /var/www/html \
-    && chmod -R 755 /var/www/html
+RUN cat <<'EOF' > /var/www/html/index.php
+<?php
+header("Location: /portafolio-web/index.php", true, 302);
+exit;
+EOF
 
-RUN printf '<VirtualHost *:80>\n\tDocumentRoot /var/www/html\n\t<Directory /var/www/html>\n\t\tOptions -Indexes FollowSymLinks\n\t\tAllowOverride All\n\t\tRequire all granted\n\t</Directory>\n</VirtualHost>\n' > /etc/apache2/sites-available/000-default.conf
+RUN cat <<'EOF' > /etc/apache2/sites-available/000-default.conf
+<VirtualHost *:80>
+    DocumentRoot /var/www/html
+    <Directory /var/www/html>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+EOF
+
+RUN chown -R www-data:www-data /var/www/html \
+    && chmod -R 755 /var/www/html \
+    && apache2ctl configtest
 
 EXPOSE 80
